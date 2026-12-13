@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Register for the college annual event and choose a workshop.">
+  <title>College Event Registration</title>
+  <link rel="stylesheet" href="style.css">
+  <script src="script.js" defer></script>
+</head>
+<body>
+  <main class="page">
+    <header class="intro">
+      <p class="eyebrow">CAMPUS CONNECT · 2026</p>
+      <h1>College Event Registration</h1>
+      <p>Join us for a day of learning, creativity and connection. Complete the form below to reserve your place.</p>
+    </header>
+    <section class="form-card" aria-labelledby="form-heading">
+      <h2 id="form-heading">Your details</h2>
+      <p class="required-note"><span aria-hidden="true">*</span> Required fields</p>
+      <form id="registration-form" novalidate>
+        <div class="field">
+          <label for="full-name">Full name <span aria-hidden="true">*</span></label>
+          <input id="full-name" name="fullName" type="text" autocomplete="name" required aria-describedby="name-error">
+          <p class="error" id="name-error" aria-live="polite"></p>
+        </div>
+        <div class="field">
+          <label for="email">Email address <span aria-hidden="true">*</span></label>
+          <input id="email" name="email" type="email" autocomplete="email" required aria-describedby="email-error">
+          <p class="error" id="email-error" aria-live="polite"></p>
+        </div>
+        <div class="field">
+          <label for="phone">Phone number <span aria-hidden="true">*</span></label>
+          <input id="phone" name="phone" type="tel" inputmode="numeric" autocomplete="tel" maxlength="10" required aria-describedby="phone-help phone-error">
+          <small id="phone-help">Enter exactly 10 digits, without spaces or country code.</small>
+          <p class="error" id="phone-error" aria-live="polite"></p>
+        </div>
+        <div class="field">
+          <label for="year">Year of study <span aria-hidden="true">*</span></label>
+          <select id="year" name="year" required aria-describedby="year-error">
+            <option value="">Select your year</option>
+            <option value="1st Year">1st Year</option>
+            <option value="2nd Year">2nd Year</option>
+            <option value="3rd Year">3rd Year</option>
+            <option value="4th Year">4th Year</option>
+            <option value="Postgraduate">Postgraduate</option>
+          </select>
+          <p class="error" id="year-error" aria-live="polite"></p>
+        </div>
+        <fieldset class="field choice-field" aria-describedby="workshop-error">
+          <legend>Choose a workshop <span aria-hidden="true">*</span></legend>
+          <label class="option"><input type="radio" name="workshop" value="Web Development"> Web Development</label>
+          <label class="option"><input type="radio" name="workshop" value="Data Analytics"> Data Analytics</label>
+          <label class="option"><input type="radio" name="workshop" value="UI/UX Design"> UI/UX Design</label>
+          <p class="error" id="workshop-error" aria-live="polite"></p>
+        </fieldset>
+        <div class="field terms-field">
+          <label class="option" for="terms"><input id="terms" name="terms" type="checkbox" required aria-describedby="terms-error"> I agree to the event terms and conditions. <span aria-hidden="true">*</span></label>
+          <p class="error" id="terms-error" aria-live="polite"></p>
+        </div>
+        <button type="submit">Submit registration <span aria-hidden="true">→</span></button>
+        <p class="form-status" id="form-status" role="status" aria-live="polite"></p>
+      </form>
+    </section>
+    <section id="confirmation" class="confirmation" aria-labelledby="confirmation-heading" tabindex="-1" hidden>
+      <p class="success-icon" aria-hidden="true">✓</p>
+      <h2 id="confirmation-heading">Registration successful!</h2>
+      <p>Your details have been recorded in this page. Here is your confirmation summary:</p>
+      <dl id="summary"></dl>
+      <button type="button" id="register-again" class="secondary-button">Register another participant</button>
+    </section>
+    <footer>© 2026 Campus Connect · College Event</footer>
+  </main>
+</body>
+</html>
